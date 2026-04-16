@@ -81,3 +81,10 @@ The app can work without fixed env credentials because users can connect with th
 - Platform-specific UI and native integrations should stay inside `apps/web` or `apps/mobile`.
 - The mobile app is a native React Native implementation that shares domain logic and data structures with the web app through `packages/shared`, keeping both platforms in lockstep on features, behavior, and design.
 - Set `EXPO_PUBLIC_WEB_APP_URL` for the mobile app, or enter the website URL on first launch inside the app.
+
+## Acceptance Test Case Study
+
+The repository also contains a dedicated case-study implementation based on the paper "Acceptance Test Generation with Large Language Models: An Industrial Case Study".
+
+- High-level explanation for advisors and TCC support: [README-ACCEPTANCE-TEST-GENERATION.md](C:\Users\henri\Documents\GitHub\canvas-wrapper-test\README-ACCEPTANCE-TEST-GENERATION.md)
+- Acceptance-test artifacts and prompts: [apps/web/acceptance/README.md](C:\Users\henri\Documents\GitHub\canvas-wrapper-test\apps\web\acceptance\README.md)
