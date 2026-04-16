@@ -2,6 +2,15 @@ import { cookies } from "next/headers";
 import { unstable_cache } from "next/cache";
 import { promisify } from "node:util";
 import { execFile } from "node:child_process";
+import {
+  addAcceptanceTestConversationMessage,
+  createAcceptanceTestConversation,
+  getAcceptanceTestAppShellData,
+  getAcceptanceTestConversationData,
+  getAcceptanceTestCoursePeople,
+  getAcceptanceTestInboxData,
+  isAcceptanceTestCanvasApiKey,
+} from "@/lib/acceptance-test-canvas";
 
 const execFileAsync = promisify(execFile);
 
@@ -516,6 +525,10 @@ export async function getAppShellData(apiKey?: string, apiBase?: string): Promis
 
   if (!resolvedApiKey) {
     throw new Error("Missing Canvas API key");
+  }
+
+  if (isAcceptanceTestCanvasApiKey(resolvedApiKey)) {
+    return getAcceptanceTestAppShellData();
   }
 
   const [profile, courses] = await Promise.all([
@@ -1056,6 +1069,10 @@ export async function getCoursePeople(courseId: number, apiKey?: string): Promis
     throw new Error("Missing Canvas API key");
   }
 
+  if (isAcceptanceTestCanvasApiKey(resolvedApiKey)) {
+    return getAcceptanceTestCoursePeople(courseId);
+  }
+
   return canvasFetch<CanvasCourseUser[]>(
     `/courses/${courseId}/users?include[]=avatar_url&per_page=50&sort=username`,
     resolvedApiKey,
@@ -1445,6 +1462,10 @@ export async function getInboxData(apiKey?: string): Promise<CanvasInboxData> {
     throw new Error("Missing Canvas API key");
   }
 
+  if (isAcceptanceTestCanvasApiKey(resolvedApiKey)) {
+    return getAcceptanceTestInboxData();
+  }
+
   const conversations = await rawCanvasFetch(
     "/conversations?include[]=participant_avatars",
     resolvedApiKey,
@@ -1465,6 +1486,10 @@ export async function getConversationData(
 
   if (!resolvedApiKey) {
     throw new Error("Missing Canvas API key");
+  }
+
+  if (isAcceptanceTestCanvasApiKey(resolvedApiKey)) {
+    return getAcceptanceTestConversationData(conversationId);
   }
 
   return rawCanvasFetch(
@@ -1489,6 +1514,10 @@ export async function createConversation(
 
   if (!resolvedApiKey) {
     throw new Error("Missing Canvas API key");
+  }
+
+  if (isAcceptanceTestCanvasApiKey(resolvedApiKey)) {
+    return createAcceptanceTestConversation(options);
   }
 
   const params = new URLSearchParams();
@@ -1537,6 +1566,10 @@ export async function addConversationMessage(
 
   if (!resolvedApiKey) {
     throw new Error("Missing Canvas API key");
+  }
+
+  if (isAcceptanceTestCanvasApiKey(resolvedApiKey)) {
+    return addAcceptanceTestConversationMessage(conversationId, body);
   }
 
   const params = new URLSearchParams();

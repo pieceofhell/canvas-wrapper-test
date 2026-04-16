@@ -15,7 +15,8 @@
     "build:web": "cd apps/web && bun run build",
     "lint": "cd apps/web && bun run lint",
     "lint:web": "cd apps/web && bun run lint",
-    "typecheck:mobile": "cd apps/mobile && bun run typecheck"
+    "typecheck:mobile": "cd apps/mobile && bun run typecheck",
+    "acceptance:web": "cd apps/web && npm run acceptance:test"
   },
   "dependencies": {
     "@tanstack/react-query-persist-client": "^5.90.24"

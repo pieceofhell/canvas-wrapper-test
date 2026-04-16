@@ -1,0 +1,112 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{xurl}
+\usepackage{hyperref}
+\Urlmuskip=0mu plus 1mu
+
+\title{Artigos - TCC}
+
+\author{Henrique Oliveira da Cunha Franco}
+
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Grupos}
+
+\begin{description}
+\item[C1 -- Mobile GUI e geração de entradas] Trabalhos centrados em aplicações móveis e ambientes GUI, com ênfase em extrair interações reais ou gerar entradas para explorar comportamentos, detectar falhas e/ou derivar testes funcionais.
+\item[C2 -- De artefatos para testes] Trabalhos que convertem artefatos humanos (e.g., bug reports, critérios de aceitação, ou sessões capturadas) em casos de teste ou scripts automatizados.
+\item[C3 -- Geração guiada por feedback e análise] Trabalhos que integram LLMs com execução, feedback e/ou análise de programa para iterar sobre a geração, buscando melhorar executabilidade, cobertura e consistência.
+\item[C4 -- Geração de testes unitários com LLMs] Trabalhos focados em unit tests, explorando como guiar LLMs (por intenção, sinais estáticos ou linguagens específicas) para produzir testes executáveis e úteis.
+\item[C5 -- Frameworks agentic E2E] Trabalhos que automatizam o ciclo completo de teste (gerar, executar, validar) em ambientes GUI reais por meio de arquiteturas com múltiplos agentes/roles.
+\end{description}
+
+C5, C2, C3, C1, C4
+
+\section*{Artigos}
+
+\subsection*{C1 -- Mobile GUI e geração de entradas}
+\begin{itemize}
+\item \textbf{AVGUST: A Tool for Generating Usage-Based Tests from Videos of App Executions} (ICSE-Companion 2023). 
+O trabalho propõe uma ferramenta que transforma vídeos de execução de apps em testes baseados em uso, extraindo padrões de interação e fluxos recorrentes. O objetivo é gerar testes funcionais E2E com base em comportamento observado, reduzindo dependência de inspeção manual e de detalhes internos do app. Pode ser visto como um baseline de geração automática de testes em mobile sem LLMs e como referência para uso de dados de interação (vídeos/traços) como entrada. Disponível em: \url{https://people.cs.umass.edu/~brun/pubs/pubs/Talebipour23icse-demo.pdf}.
+
+\item \textbf{GPTDroid: Make LLM a Testing Expert via Instruction-Driven Question Answering} (ICSE 2024 Research Track). 
+O artigo explora o uso de LLMs para apoiar testes de GUI em mobile via um processo guiado por instruções e perguntas/respostas, com o objetivo de melhorar a eficácia de exploração e geração de ações de teste. A contribuição está em estruturar a interação com a LLM para produzir decisões de teste mais informadas. Serve como referência para projetar prompts/instruções e para discutir limites de contexto e confiabilidade em exploração de interfaces. Disponível em: \url{https://conf.researchr.org/details/icse-2024/icse-2024-research-track/54/GPTDroid-Make-LLM-a-Testing-Expert-via-Instruction-Driven-Question-Answe}.
+
+\item \textbf{Testing the Limits: Unusual Text Inputs Generation for Mobile App Crash Detection with Large Language Model} (ICSE 2024 Research Track). 
+O trabalho usa LLMs para gerar entradas textuais incomuns visando acionar falhas (crashes) em apps móveis. O objetivo é ampliar a diversidade e o ``poder'' das entradas de teste, explorando casos fora do padrão que frequentemente escapam de suites manuais. É um exemplo de uso de LLM como gerador de dados de teste para GUI/mobile, útil para discutir estratégias de geração de entradas, oráculos de falha e avaliação por taxa de detecção. Disponível em: \url{https://conf.researchr.org/details/icse-2024/icse-2024-research-track/66/Testing-the-Limits-Unusual-Text-Inputs-Generation-for-Mobile-App-Crash-Det}.
+\end{itemize}
+
+\subsection*{C2 -- De artefatos para testes}
+\begin{itemize}
+\item \textbf{Automatic Generation of Test Cases based on Bug Reports: a Feasibility Study with LLMs} (ICSE-Companion 2024 Posters). 
+O estudo avalia a viabilidade de usar LLMs para gerar casos de teste a partir de descrições de bug reports e verifica se os testes produzidos são executáveis. O objetivo é reduzir esforço ao transformar linguagem natural em testes automatizados e entender em quais condições essa transformação funciona. Pode embasar decisões sobre quais artefatos textuais usar como entrada (issues, requisitos, relatos) e quais critérios adotar para validar ``testes gerados''. Disponível em: \url{https://conf.researchr.org/details/icse-2024/icse-2024-posters/54/Automatic-Generation-of-Test-Cases-based-on-Bug-Reports-a-Feasibility-Study-with-Lar}.
+
+\item \textbf{Large Language Models are Few-shot Testers: Exploring LLM-based General Bug Reproduction} (ICSE 2023 Technical Track). 
+O artigo investiga LLMs como ``testers'' few-shot para reproduzir bugs, explorando como instruções e poucos exemplos podem guiar a reprodução de falhas a partir de descrições. O objetivo é entender o potencial e os limites de LLMs em tarefas de reprodução e depuração orientadas por texto. Pode contribuir para discussão de robustez (variação de prompts), taxas de sucesso e tipos de falhas/relatos mais adequados à automação por LLM. Disponível em: \url{https://conf.researchr.org/details/icse-2023/icse-2023-technical-track/181/Large-Language-Models-are-Few-shot-Testers-Exploring-LLM-based-General-Bug-Reproduct}.
+
+\item \textbf{Acceptance Test Generation with Large Language Models: An Industrial Case Study} (AST 2025). 
+O estudo descreve um cenário industrial em que LLMs geram testes de aceitação (e.g., em linguagem estruturada como Gherkin) e esses cenários são convertidos em scripts executáveis. O objetivo é avaliar aplicabilidade prática e impactos no fluxo de testes funcionais. Pode servir como referência para métricas de valor (tempo, esforço, taxa de falhas) e para desafios de manutenção quando a suíte é gerada automaticamente. Disponível em: \url{https://conf.researchr.org/details/ast-2025/ast-2025-papers/13/Acceptance-Test-Generation-with-Large-Language-Models-An-Industrial-Case-Study}.
+
+\item \textbf{Understandable Test Generation Through Capture/Replay and LLMs} (ICSE 2024 Doctoral Symposium). 
+O trabalho combina capture/replay de sessões E2E com LLMs para derivar testes mais compreensíveis, com foco em melhorar descrição, oráculos e manutenção. O objetivo é aproveitar a fidelidade do capture/replay e usar LLMs para aumentar a utilidade humana dos testes gerados. É um exemplo de pipeline ``interação gravada $\rightarrow$ teste'', útil para discutir legibilidade, rastreabilidade e consistência entre cenário e script. Disponível em: \url{https://conf.researchr.org/details/icse-2024/icse-2024-doctoral-symposium/9/Understandable-Test-Generation-Through-Capture-Replay-and-LLMs}.
+\end{itemize}
+
+\subsection*{C3 -- Geração guiada por feedback e análise}
+\begin{itemize}
+\item \textbf{Enhancing Exploratory Testing by Large Language Model and Knowledge Graph} (ICSE 2024 Research Track). 
+O artigo explora o uso de LLMs combinadas com um knowledge graph para apoiar atividades de teste exploratório, buscando organizar conhecimento do sistema e sugerir ações/caminhos de teste. O objetivo é aumentar cobertura de exploração e reduzir dependência exclusiva de experiência individual. Pode ser usado como referência para arquiteturas híbridas (LLM + fonte estruturada) e para discutir como representar contexto de domínio de forma consumível pela LLM. Disponível em: \url{https://conf.researchr.org/details/icse-2024/icse-2024-research-track/39/Enhancing-Exploratory-Testing-by-Large-Language-Model-and-Knowledge-Graph}.
+
+\item \textbf{TestSpark: A New IDE Plugin for Test Code Generation Utilizing the Power of Large Language Models} (ICSE 2024 Demonstrations). 
+O trabalho apresenta um plugin de IDE que usa LLMs para gerar código de teste, integrando a geração ao fluxo de desenvolvimento. O objetivo é tornar a geração mais prática e iterativa, permitindo ajustes rápidos e validação pelo desenvolvedor. É relevante como evidência de que integração com ferramentas (IDE) e loops curtos de feedback tendem a ser determinantes para adoção e qualidade. Disponível em: \url{https://conf.researchr.org/details/icse-2024/icse-2024-demonstrations/2/TestSpark-A-New-IDE-Plugin-for-Test-Code-Generation-Utilizing-the-Po}.
+
+\item \textbf{TestWeaver: Execution-aware, Feedback-driven Regression Testing Generation with Large Language Models} (ICSE 2026 Research Track). 
+O artigo propõe geração de testes de regressão com LLMs incorporando sinais de execução e feedback para iterar sobre candidatos de teste. O objetivo é melhorar consistência e cobertura, reduzindo falhas de geração puramente baseada em texto. Pode servir como referência para desenho de loops ``gerar $\rightarrow$ executar $\rightarrow$ refinar'', escolha de sinais de feedback e critérios de parada. Disponível em: \url{https://conf.researchr.org/details/icse-2026/icse-2026-research-track/277/TestWeaver-Execution-aware-Feedback-driven-Regression-Testing-Generation-with-Large}.
+
+\item \textbf{LLM Test Generation via Iterative Hybrid Program Analysis} (ICSE 2026 Research Track). 
+O trabalho integra LLMs com análise híbrida (estática/dinâmica) e iteração para gerar testes, explorando sinais do programa para guiar a produção e reduzir inconsistências. O objetivo é combinar o potencial generativo com garantias/priorizações derivadas de análise de programa. Pode informar abordagens que usam instrumentação, logs, estados ou cobertura como guias adicionais na geração. Disponível em: \url{https://conf.researchr.org/details/icse-2026/icse-2026-research-track/350/LLM-Test-Generation-via-Iterative-Hybrid-Program-Analysis}.
+\end{itemize}
+
+\subsection*{C4 -- Geração de testes unitários com LLMs}
+\begin{itemize}
+\item \textbf{Test Intention Guided LLM-based Unit Test Generation} (ICSE 2025 Research Track). 
+O trabalho propõe guiar LLMs com ``intenções de teste'' (entradas, mocks, resultados esperados) para gerar unit tests com melhor qualidade. O objetivo é reduzir ambiguidade e aumentar consistência ao explicitar o que deve ser testado. Pode ser referência para modelar ``intenção'' e para discutir como estruturar contexto de teste a fim de limitar superficialidade e variância de geração. Disponível em: \url{https://conf.researchr.org/details/icse-2025/icse-2025-research-track/242/Test-Intention-Guided-LLM-based-Unit-Test-Generation}.
+
+\item \textbf{ASTER: Natural and Multi-language Unit Test Generation with LLMs} (ICSE 2025 SEIP). 
+O artigo apresenta um pipeline que combina LLMs com sinais técnicos para gerar unit tests executáveis e com boa cobertura em múltiplas linguagens. O objetivo é melhorar executabilidade e utilidade prática, evitando testes que não compilam/rodam. Pode ser usado como referência para a ideia de acoplar LLMs a verificações automáticas (compilação, execução, cobertura) e para discutir generalização entre linguagens. Disponível em: \url{https://conf.researchr.org/details/icse-2025/icse-2025-seip/22/ASTER-Natural-and-Multi-language-Unit-Test-Generation-with-LLMs}.
+\end{itemize}
+
+\subsection*{C5 -- Frameworks agentic E2E}
+\begin{itemize}
+\item \textbf{SpecOps: A Fully Automated AI Agent Testing Framework in Real-World GUI Environments} (ICSE 2026 Research Track). 
+O artigo apresenta um framework que automatiza geração, execução e validação de testes em ambientes GUI reais usando múltiplos agentes especializados. O objetivo é operacionalizar o ciclo completo de testes em cenários realistas, reduzindo intervenção humana e aumentando repetibilidade. Pode servir como referência arquitetural (papéis/agents, orquestração) e para discutir confiabilidade, oráculos e custos de execução em E2E. Disponível em: \url{https://conf.researchr.org/details/icse-2026/icse-2026-research-track/250/SpecOps-A-Fully-Automated-AI-Agent-Testing-Framework-in-Real-World-GUI-Environments}.
+\end{itemize}
+
+\section*{Justificativa}
+Testes ponta a ponta (E2E) são valiosos por se aproximarem do uso real do sistema, porém costumam exigir esforço elevado para especificação, implementação e manutenção, especialmente quando a interface e os fluxos evoluem com frequência. Na prática, isso frequentemente leva a suites incompletas, baixa cobertura de cenários relevantes e ciclos de regressão mais lentos, exatamente nos pontos em que defeitos costumam ser mais caros.
+
+Nos últimos anos, modelos de linguagem e abordagens baseadas em agentes têm sido aplicados em diferentes partes do processo de testes: desde a geração de entradas e cenários, passando pela transformação de artefatos textuais em casos de teste, até estratégias que incorporam execução e feedback para refinar o que foi gerado. Ainda assim, permanece em aberto qual é o ganho real quando se tenta fechar o ciclo completo com um modelo ``action-based'' (isto é, capaz de decidir ações, executar na aplicação e verificar resultados) sob restrições típicas de E2E, como flakiness, dependência do ambiente, necessidade de oráculos confiáveis e custos de execução.
+
+O ponto central deste estudo é produzir evidência técnica organizada sobre essa viabilidade: identificar em que condições a automação guiada por LLMs é eficaz, quais limitações surgem de forma recorrente e quais mecanismos (como melhor estruturação de contexto, validação por execução e critérios de verificação) aumentam sua confiabilidade.
+
+Como resultado esperado, o estudo busca contribuir com um recorte mais reprodutível do problema, além de propor diretrizes práticas para integrar IA ao fluxo de testes funcionais sem comprometer a qualidade e a manutenção.
+
+\section*{Ferramentas e Recursos}
+\begin{itemize}
+\item \textbf{Automação E2E (GUI)}: Appium (mobile), Espresso/UIAutomator (Android), XCUITest (iOS), Playwright/Selenium (web), ferramentas de capture/replay quando aplicável.
+\item \textbf{Integração com LLMs (action-based)}: Microsoft Playwright MCP (\url{https://github.com/microsoft/playwright-mcp}) para controle do navegador via Model Context Protocol (MCP); exemplos de automação com Amazon Nova Act (\url{https://github.com/aws-samples/sample-nova-act-qa}); modelos de linguagem com suporte a tool-calling.
+\item \textbf{Dados e benchmarks}: E2EGit (dataset de testes E2E em projetos open-source, \url{https://zenodo.org/records/15680993}); TestExplora (benchmark em repositórios realistas, \url{https://arxiv.org/abs/2602.10471}).
+\item \textbf{Execução e métricas}: coleta de logs/traços, gravação de vídeo, screenshots, árvore de acessibilidade, métricas de flakiness, tempo de execução, taxa de falhas e estabilidade ao longo do tempo.
+\item \textbf{Oráculos e verificação}: asserções baseadas em UI (elementos/seletores), validação de estado, comparações visuais quando apropriado e checagens de propriedades (por exemplo, acessibilidade).
+\end{itemize}
+
+% \section*{Objetivo do Trabalho}
+% O objetivo deste trabalho é avaliar a viabilidade técnica e a qualidade do uso de modelos de linguagem de grande porte (LLMs) integrados a ferramentas de automação (por exemplo, Selenium ou alternativa a definir) para gerar e executar testes funcionais E2E em aplicações web e/ou mobile. O estudo comparará os testes gerados por IA com abordagens tradicionais quanto à cobertura, detecção de falhas, tempo/esforço de criação e manutenção, além de analisar limitações como interpretação incompleta de requisitos, perda de contexto, inconsistências e confiabilidade dos scripts produzidos.
+
+
+\end{document}
