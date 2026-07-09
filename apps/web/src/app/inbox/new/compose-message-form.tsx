@@ -191,7 +191,7 @@ export function ComposeMessageForm({ courses, currentUserId, initialCoursePeople
   };
 
   return (
-    <div className="w-full min-w-0 overflow-x-hidden space-y-6">
+    <div data-testid="compose-page" className="w-full min-w-0 overflow-x-hidden space-y-6">
       <div className="flex items-center justify-between gap-3 border-b border-border/80 pb-4">
         <div className="flex items-center gap-3">
           <Link
@@ -202,7 +202,7 @@ export function ComposeMessageForm({ courses, currentUserId, initialCoursePeople
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <div>
-            <h1 className="text-2xl font-bold">New message</h1>
+            <h1 data-testid="compose-page-heading" className="text-2xl font-bold">New message</h1>
             <p className="text-sm text-muted-foreground">Start a Canvas conversation without leaving Janvas.</p>
           </div>
         </div>
@@ -210,6 +210,7 @@ export function ComposeMessageForm({ courses, currentUserId, initialCoursePeople
           type="button"
           onClick={handleSubmit}
           disabled={!canSend || isPending}
+          data-testid="compose-send-button-desktop"
           className="hidden sm:inline-flex"
         >
           {isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <SendHorizonal className="h-4 w-4" />}
@@ -230,6 +231,7 @@ export function ComposeMessageForm({ courses, currentUserId, initialCoursePeople
                 value={courseSearch}
                 onChange={(event) => setCourseSearch(event.target.value)}
                 placeholder="Search subjects"
+                data-testid="compose-course-search"
                 className={`${fieldClassName} pl-10`}
               />
             </div>
@@ -246,6 +248,7 @@ export function ComposeMessageForm({ courses, currentUserId, initialCoursePeople
                     <button
                       key={course.id}
                       type="button"
+                      data-testid={`compose-course-option-${course.id}`}
                       onClick={() => {
                         setSelectedCourseId(course.id);
                         setSelectedRecipientIds([]);
@@ -297,6 +300,7 @@ export function ComposeMessageForm({ courses, currentUserId, initialCoursePeople
                 value={recipientSearch}
                 onChange={(event) => setRecipientSearch(event.target.value)}
                 placeholder={selectedCourse ? "Search people in this subject" : "Choose a subject first"}
+                data-testid="compose-recipient-search"
                 className={`${fieldClassName} pl-10`}
                 disabled={!selectedCourseId || isLoadingPeople}
               />
@@ -308,6 +312,7 @@ export function ComposeMessageForm({ courses, currentUserId, initialCoursePeople
                   <button
                     key={person.id}
                     type="button"
+                    data-testid={`compose-selected-recipient-${person.id}`}
                     onClick={() => setSelectedRecipientIds((current) => current.filter((recipientId) => recipientId !== person.id))}
                     className="inline-flex max-w-full items-center gap-2 rounded-full border border-border/70 bg-background px-3 py-1.5 text-sm text-foreground transition hover:border-foreground/15 hover:bg-muted/55"
                   >
@@ -345,6 +350,7 @@ export function ComposeMessageForm({ courses, currentUserId, initialCoursePeople
                     <button
                       key={person.id}
                       type="button"
+                      data-testid={`compose-recipient-option-${person.id}`}
                       onClick={() =>
                         setSelectedRecipientIds((current) =>
                           current.includes(person.id)
@@ -388,6 +394,7 @@ export function ComposeMessageForm({ courses, currentUserId, initialCoursePeople
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
+                data-testid="compose-delivery-shared"
                 onClick={() => setSendIndividualMessages(false)}
                 className={
                   !sendIndividualMessages
@@ -399,6 +406,7 @@ export function ComposeMessageForm({ courses, currentUserId, initialCoursePeople
               </button>
               <button
                 type="button"
+                data-testid="compose-delivery-private"
                 onClick={() => setSendIndividualMessages(true)}
                 className={
                   sendIndividualMessages
@@ -424,6 +432,7 @@ export function ComposeMessageForm({ courses, currentUserId, initialCoursePeople
                   value={subject}
                   onChange={(event) => setSubject(event.target.value)}
                   placeholder="Message subject"
+                  data-testid="compose-subject-input"
                   className={fieldClassName}
                   maxLength={255}
                 />
@@ -435,6 +444,7 @@ export function ComposeMessageForm({ courses, currentUserId, initialCoursePeople
                   value={message}
                   onChange={(event) => setMessage(event.target.value)}
                   placeholder="Write your message"
+                  data-testid="compose-message-input"
                   className={`${fieldClassName} min-h-52 resize-y`}
                 />
               </label>
@@ -445,13 +455,13 @@ export function ComposeMessageForm({ courses, currentUserId, initialCoursePeople
         <aside className="min-w-0 space-y-4">
           <div className="rounded-3xl border border-border/80 bg-card/95 p-5">
             <p className="text-sm font-medium text-foreground">Current selection</p>
-            <p className="mt-2 text-sm text-muted-foreground">
+            <p data-testid="compose-selection-course" className="mt-2 text-sm text-muted-foreground">
               {selectedCourse ? formatSubjectName(selectedCourse.name) : "No subject selected"}
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
               {selectedCourse?.course_code ?? "Choose a subject to target the message."}
             </p>
-            <p className="mt-3 text-xs text-muted-foreground">
+            <p data-testid="compose-selection-summary" className="mt-3 text-xs text-muted-foreground">
               {selectedRecipientIds.length === 0
                 ? "No recipients selected yet."
                 : `${selectedRecipientIds.length} recipient${selectedRecipientIds.length === 1 ? "" : "s"} selected`}
@@ -468,7 +478,7 @@ export function ComposeMessageForm({ courses, currentUserId, initialCoursePeople
           </div>
 
           {error && (
-            <div className="rounded-3xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">
+            <div data-testid="compose-error" className="rounded-3xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">
               {error}
             </div>
           )}
@@ -477,6 +487,7 @@ export function ComposeMessageForm({ courses, currentUserId, initialCoursePeople
             type="button"
             onClick={handleSubmit}
             disabled={!canSend || isPending}
+            data-testid="compose-send-button-mobile"
             className="w-full sm:hidden"
           >
             {isPending ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <SendHorizonal className="h-4 w-4" />}
